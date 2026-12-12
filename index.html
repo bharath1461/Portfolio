@@ -17,32 +17,32 @@
 
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f9f8f3;
       --surface: #ffffff;
       --surface-glass: rgba(255, 255, 255, 0.85);
       --surface-subtle: #f1f5f9;
-      --ink: #0f172a;
-      --muted: #475569;
+      --ink: #171715;
+      --muted: #51514d;
       --muted-light: #64748b;
       --line: #e2e8f0;
       --line-hover: #cbd5e1;
-      
-      --primary: #059669;
-      --primary-dark: #047857;
-      --primary-soft: #ecfdf5;
-      --primary-border: rgba(5, 150, 105, 0.2);
-      
+
+      --primary: #bf3208;
+      --primary-dark: #942906;
+      --primary-soft: #ffece1;
+      --primary-border: rgba(220, 57, 12, 0.2);
+
       --accent-blue: #2563eb;
       --accent-blue-soft: #eff6ff;
       --accent-amber: #d97706;
       --accent-amber-soft: #fffbeb;
       --accent-coral: #dc2626;
       --accent-coral-soft: #fef2f2;
-      
+
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
       --shadow-lg: 0 22px 45px -10px rgba(15, 23, 42, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
-      --shadow-glow: 0 0 35px rgba(5, 150, 105, 0.16);
+      --shadow-glow: 0 0 35px rgba(220, 57, 12, 0.16);
 
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -59,7 +59,7 @@
     }
 
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
       max-width: 100%;
     }
@@ -70,13 +70,6 @@
 
     body {
       background-color: var(--bg);
-      background-image: 
-        radial-gradient(at 10% 12%, rgba(5, 150, 105, 0.06) 0px, transparent 45%),
-        radial-gradient(at 90% 15%, rgba(37, 99, 235, 0.05) 0px, transparent 45%),
-        radial-gradient(at 50% 85%, rgba(217, 119, 6, 0.04) 0px, transparent 50%),
-        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
       color: var(--ink);
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
@@ -106,7 +99,7 @@
 
     a:focus-visible,
     button:focus-visible {
-      outline: 3px solid rgba(5, 150, 105, 0.5);
+      outline: 3px solid rgba(220, 57, 12, 0.5);
       outline-offset: 3px;
       border-radius: 4px;
     }
@@ -122,7 +115,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 250, 252, 0.85);
+      background: rgba(249, 248, 243, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(226, 232, 240, 0.8);
@@ -142,39 +135,17 @@
     }
 
     .brand {
-      align-items: center;
       display: inline-flex;
-      font-size: 1.05rem;
+      align-items: center;
+      min-height: 44px;
+      font-size: 1.35rem;
       font-weight: 800;
-      gap: 10px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.05em;
+      line-height: 1;
     }
 
-    .brand-mark {
-      background: linear-gradient(135deg, var(--primary) 0%, #10b981 100%);
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      height: 32px;
-      width: 32px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      position: relative;
-      flex-shrink: 0;
-      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
-    }
-
-    .brand:hover .brand-mark {
-      transform: rotate(-6deg) scale(1.08);
-      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-
-    .brand-mark svg {
-      width: 18px;
-      height: 18px;
-      display: block;
+    .brand span {
+      color: #f1430e;
     }
 
     .nav-links {
@@ -195,7 +166,7 @@
     }
 
     .nav-links a:hover {
-      background: rgba(5, 150, 105, 0.08);
+      background: rgba(220, 57, 12, 0.08);
       color: var(--primary);
     }
 
@@ -214,14 +185,14 @@
       padding: 8px 18px !important;
       border-radius: var(--radius-sm);
       font-weight: 700 !important;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      box-shadow: 0 4px 12px rgba(220, 57, 12, 0.25);
       transition: transform 200ms var(--ease), background 200ms var(--ease), box-shadow 200ms var(--ease) !important;
     }
 
     .nav-resume-btn:hover {
       background: var(--primary-dark) !important;
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+      box-shadow: 0 6px 16px rgba(220, 57, 12, 0.35);
     }
 
     /* Mobile Hamburger Button */
@@ -327,13 +298,13 @@
       background: var(--primary);
       color: #fff;
       border: 1px solid var(--primary);
-      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+      box-shadow: 0 4px 14px rgba(220, 57, 12, 0.25);
     }
 
     .btn.accent:hover {
       background: var(--primary-dark);
       transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.35);
+      box-shadow: 0 8px 22px rgba(220, 57, 12, 0.35);
     }
 
     .btn svg {
@@ -342,170 +313,6 @@
 
     .btn:hover svg.arrow-out {
       transform: translate(2px, -2px);
-    }
-
-    /* ── HERO SECTION ── */
-    .hero {
-      padding: 80px 0 70px;
-      min-height: calc(100vh - 72px);
-      display: flex;
-      align-items: center;
-      position: relative;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 56px;
-      align-items: center;
-    }
-    
-    .hero-grid > * {
-      min-width: 0;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      border-radius: var(--radius-full);
-      color: var(--primary);
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.08);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--primary);
-      border-radius: 50%;
-      position: relative;
-    }
-
-    .status-dot::after {
-      content: "";
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      background: var(--primary);
-      opacity: 0.4;
-      animation: pulse 2.2s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.9); opacity: 0.7; }
-      70% { transform: scale(2.2); opacity: 0; }
-      100% { transform: scale(2.2); opacity: 0; }
-    }
-
-    .hero-title {
-      font-size: clamp(2.75rem, 5.2vw, 4.2rem);
-      line-height: 1.1;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-      margin-bottom: 22px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      font-size: 1.12rem;
-      line-height: 1.65;
-      color: var(--muted);
-      margin-bottom: 30px;
-      max-width: 580px;
-    }
-
-    .hero-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--primary);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 34px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hero-note strong {
-      color: var(--ink);
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-
-    .hero-social {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-left: 8px;
-    }
-
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      transition: color 200ms ease, border-color 200ms ease, transform 200ms ease, background 200ms ease;
-    }
-
-    .social-link:hover {
-      color: var(--ink);
-      border-color: var(--line-hover);
-      background: var(--surface-subtle);
-      transform: translateY(-2px);
-    }
-
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
-    }
-
-    .metric-card {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .metric-num {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .metric-label {
-      font-size: 0.82rem;
-      color: var(--muted-light);
-      font-weight: 600;
-      margin-top: 4px;
     }
 
     /* ── CODE CONSOLE (NO PHOTO REPLACEMENT) ── */
@@ -517,7 +324,7 @@
       position: absolute;
       inset: -16px;
       border-radius: 28px;
-      background: radial-gradient(circle at 50% 50%, rgba(5, 150, 105, 0.15), rgba(37, 99, 235, 0.08), transparent 70%);
+      background: radial-gradient(circle at 50% 50%, rgba(220, 57, 12, 0.15), rgba(37, 99, 235, 0.08), transparent 70%);
       filter: blur(20px);
       z-index: 0;
       pointer-events: none;
@@ -752,57 +559,6 @@
       color: var(--ink);
     }
 
-    .about-traits {
-      display: grid;
-      gap: 14px;
-    }
-
-    .trait-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 18px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
-    }
-
-    .trait-item:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--primary-border);
-    }
-
-    .trait-icon-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .trait-icon-box.green { background: var(--primary-soft); color: var(--primary); }
-    .trait-icon-box.blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
-    .trait-icon-box.coral { background: var(--accent-coral-soft); color: var(--accent-coral); }
-    .trait-icon-box.amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
-
-    .trait-content h4 {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .trait-content p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
     /* Education & Certifications */
     .edu-cert-grid {
       display: grid;
@@ -940,7 +696,7 @@
     /* Achievements */
     .achievements-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -1001,7 +757,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
-      padding: 32px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -1011,32 +767,7 @@
     .project-card:hover {
       transform: translateY(-5px);
       box-shadow: var(--shadow-lg);
-      border-color: rgba(5, 150, 105, 0.3);
-    }
-
-    .project-card.featured-dark {
-      background: linear-gradient(135deg, #09121f 0%, #0f1e36 100%);
-      color: #fff;
-      border-color: #1e2e4a;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15);
-    }
-
-    .project-card.featured-dark .project-meta {
-      color: #38bdf8;
-    }
-
-    .project-card.featured-dark .project-title {
-      color: #fff;
-    }
-
-    .project-card.featured-dark .project-desc {
-      color: #cbd5e1;
-    }
-
-    .project-card.featured-dark .tag {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-color: rgba(220, 57, 12, 0.3);
     }
 
     .project-meta {
@@ -1087,20 +818,9 @@
       gap: 12px;
     }
 
-    .project-card.featured-dark .btn.secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .project-card.featured-dark .btn.secondary:hover {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
@@ -1190,7 +910,7 @@
 
     /* ── CONTACT SECTION ── */
     .contact-banner {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+      background: linear-gradient(135deg,  #171715 0%,  #262522 50%, #942906 100%);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg), var(--shadow-glow);
       color: #fff;
@@ -1465,14 +1185,6 @@
 
     /* ── RESPONSIVE STYLES ── */
     @media (max-width: 1024px) {
-      .hero {
-        padding: 60px 0;
-        min-height: auto;
-      }
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 48px;
-      }
       .code-console-wrapper {
         max-width: 600px;
         margin: 0 auto;
@@ -1572,25 +1284,6 @@
         padding: 70px 0;
       }
 
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .hero-actions .btn {
-        width: 100%;
-      }
-
-      .hero-social {
-        margin-left: 0;
-        justify-content: center;
-        padding-top: 8px;
-      }
-
-      .hero-metrics {
-        gap: 16px;
-      }
-
       .project-grid {
         grid-template-columns: 1fr;
       }
@@ -1601,14 +1294,6 @@
 
       .achievements-grid {
         grid-template-columns: 1fr;
-      }
-
-      .card-actions {
-        flex-direction: column;
-      }
-
-      .card-actions .btn {
-        width: 100%;
       }
 
       .contact-actions {
@@ -1628,34 +1313,6 @@
     @media (max-width: 480px) {
       .container {
         padding: 0 16px;
-      }
-
-      .hero-title {
-        font-size: clamp(1.9rem, 8vw, 2.5rem);
-        word-wrap: break-word;
-        hyphens: auto;
-      }
-
-      .hero-metrics {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding-top: 20px;
-      }
-
-      .metric-card {
-        padding: 12px 16px;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-sm);
-      }
-
-      .hero {
-        overflow: hidden;
-      }
-
-      .hero-note {
-        font-size: 0.82rem;
-        line-height: 1.45;
       }
 
       .console-header {
@@ -1706,6 +1363,119 @@
         transform: none !important;
       }
     }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      padding-block: clamp(48px, 5vw, 84px);
+    }
+    .hero-badge, figcaption, .index {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 12px/1.5 "Fira Code", monospace;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #168055;
+      box-shadow: 0 0 0 4px #16805519;
+    }
+    .hero-title {
+      font: 800 clamp(4rem, 8.6vw, 6.65rem)/1 "Plus Jakarta Sans", Arial, sans-serif;
+      letter-spacing: -.055em;
+      margin: 26px 0;
+    }
+    .hero-title span { color: #f1430e; }
+    .hero-desc {
+      font-size: clamp(1rem,1.55vw,1.23rem);
+      max-width: 44ch;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .hero-desc strong { color: var(--ink); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 32px; }
+    .hero-actions .btn { min-height: 50px; padding-inline: 22px; }
+    .btn, .nav-links .nav-resume-btn, .social-link { border-radius: 40px; }
+    .hero-social { display: flex; }
+    .social-link { display: grid; place-items: center; width: 44px; height: 44px; }
+    .social-link:hover { color: var(--primary); }
+    figure {
+      position: relative;
+      background: radial-gradient(#19181228 .9px, transparent 1px) center / 18px 18px;
+      margin-left: 16px;
+    }
+    figure::before, figure::after {
+      content: "+";
+      position: absolute;
+      top: -10px;
+      font: 20px monospace;
+    }
+    figure::after { right: 0; }
+    #knot { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: grab; }
+    #knot:active { cursor: grabbing; }
+    figcaption { justify-content: space-between; font-size: 11px; color: var(--muted); background: var(--bg); padding-top: 12px; }
+    #work { padding-top: 0; }
+    .work-heading {
+      border-top: 1px solid var(--ink);
+      padding-top: 32px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .index { color: var(--primary); }
+    .cover {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 2.35;
+      margin: -25px -25px 24px;
+      border-radius: 12px 12px 0 0;
+      overflow: hidden;
+      position: relative;
+      background: repeating-radial-gradient(ellipse at 90% 150%,transparent 0 15px,#2223 16px 17px),#d5f663;
+    }
+    .cover b {
+      display: flex;
+      align-items: center;
+      gap: .23em;
+      font: 800 clamp(2rem,4.4vw,3.6rem)/1 Arial,sans-serif;
+      letter-spacing: -.065em;
+      transition: transform .45s var(--ease);
+    }
+    .project-card:hover .cover b { transform: scale(1.06); }
+    .cover svg { width: 1.1em; height: 1.1em; }
+    .health { background: repeating-linear-gradient(115deg,#ffffff12 0 1px,transparent 1px 18px),linear-gradient(130deg,#221a85,#6356ff); color: white; }
+    .code-console-wrapper, .about-layout > *, .contact-banner > *, .contact-row-main { min-width: 0; }
+    .contact-row-main { overflow-wrap: anywhere; }
+    .nav-links { max-height: calc(100dvh - 72px); overflow-y: auto; }
+    @media (min-width:769px) {
+      .nav-links { overflow: visible; max-height: none; }
+    }
+    @media (max-width:900px) {
+      .hero-actions .btn { padding-inline: 14px; }
+      .hero-actions { gap: 6px; }
+    }
+    @media (max-width:768px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; padding-block: 40px; }
+      .hero-title { font-size: clamp(3rem,15.6vw,5.6rem); margin-block: 20px; }
+      .hero-actions { margin-top: 22px; }
+      .hero-actions .btn { font-size: .86rem; padding-inline: 12px; }
+      figure { width: min(100%,390px); margin: auto; }
+      .card-actions .btn { flex: 1; padding-inline: 8px; font-size: .88rem; }
+      .cover b { font-size: clamp(2rem,9vw,3.6rem); }
+      .work-heading { padding-top: 24px; }
+      .index { font-size: 10px; }
+    }
+    @media (max-width:380px) {
+      .hero-social { width: 100%; }
+      .index { display:none; }
+      .console-header { flex-wrap:wrap; }
+      .contact-banner { padding-inline: 12px; }
+    }
   </style>
 </head>
 
@@ -1729,17 +1499,7 @@
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <nav class="container nav" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Bharath A homepage">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2.5L20.2 7.2V16.8L12 21.5L3.8 16.8V7.2L12 2.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M9.5 9.5L7 12L9.5 14.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M14.5 9.5L17 12L14.5 14.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="12" cy="12" r="1.5" fill="white"/>
-          </svg>
-        </span>
-        <span>Bharath A</span>
-      </a>
+      <a class="brand" href="#top" aria-label="Bharath A homepage">Bharath A<span aria-hidden="true">.</span></a>
 
       <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
         <div class="hamburger-icon">
@@ -1750,8 +1510,8 @@
       </button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#work" class="nav-link">Projects</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
         <li>
@@ -1776,19 +1536,9 @@
             <span class="status-dot"></span>
             Available for Internships
           </div>
-          
-          <h1 class="hero-title">
-            Hi, I'm Bharath.<br>
-            <span class="gradient-text">Frontend Developer</span> &amp; UI Builder.
-          </h1>
 
-          <p class="hero-desc">
-            I craft clean, user-centric web applications using React, TypeScript, and modern design principles. Based in Mysuru, India, turning complex product ideas into fast, deployed software.
-          </p>
-
-          <div class="hero-note">
-            <span><strong>Currently:</strong> Shipping performant web apps and seeking a high-impact internship.</span>
-          </div>
+          <h1 class="hero-title">Hi, I’m<br>Bharath<span>.</span></h1>
+          <p class="hero-desc"><strong>Frontend developer &amp; UI/UX designer</strong> in Mysuru, India. I design in Figma and build interactive web apps with React and TypeScript.</p>
 
           <div class="hero-actions">
             <a href="#work" class="btn primary">
@@ -1814,266 +1564,26 @@
             </div>
           </div>
 
-          <div class="hero-metrics">
-            <div class="metric-card">
-              <span class="metric-num">6+</span>
-              <span class="metric-label">Deployed Web Apps</span>
-            </div>
-            <div class="metric-card">
-              <span class="metric-num">8.0</span>
-              <span class="metric-label">CGPA, B.Tech CS</span>
-            </div>
-            <div class="metric-card">
-              <span class="metric-num">Google</span>
-              <span class="metric-label">UX Design Certified</span>
-            </div>
-          </div>
         </div>
-
-        <!-- Right: Interactive Developer Console (Replacing Photo) -->
-        <div class="code-console-wrapper">
-          <div class="console-aura"></div>
-          <div class="code-console">
-            <div class="console-header">
-              <div class="window-controls">
-                <span class="win-btn win-close"></span>
-                <span class="win-btn win-min"></span>
-                <span class="win-btn win-max"></span>
-              </div>
-              <div class="console-tabs">
-                <button class="console-tab active" data-panel="panel-ts" type="button">bharath.ts</button>
-                <button class="console-tab" data-panel="panel-json" type="button">stack.json</button>
-              </div>
-              <button class="copy-code-btn" id="copyCodeBtn" type="button" aria-label="Copy code snippet">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                </svg>
-                <span>Copy</span>
-              </button>
-            </div>
-
-            <div class="console-body">
-              <!-- Tab 1: bharath.ts -->
-              <div class="console-panel active" id="panel-ts">
-                <pre class="console-code"><code><span class="syn-comment">// Personal Profile &amp; Core Strengths</span>
-<span class="syn-keyword">interface</span> <span class="syn-var">Developer</span> {
-  <span class="syn-prop">name</span>: <span class="syn-var">string</span>;
-  <span class="syn-prop">role</span>: <span class="syn-var">string</span>;
-  <span class="syn-prop">location</span>: <span class="syn-var">string</span>;
-  <span class="syn-prop">status</span>: <span class="syn-var">string</span>;
-  <span class="syn-prop">stack</span>: <span class="syn-var">string</span>[];
-  <span class="syn-prop">passionateAbout</span>: <span class="syn-var">string</span>;
-}
-
-<span class="syn-keyword">export const</span> <span class="syn-var">bharath</span>: <span class="syn-var">Developer</span> = {
-  <span class="syn-prop">name</span>: <span class="syn-string">"Bharath A"</span>,
-  <span class="syn-prop">role</span>: <span class="syn-string">"Frontend Developer &amp; UI/UX"</span>,
-  <span class="syn-prop">location</span>: <span class="syn-string">"Mysuru, Karnataka, India"</span>,
-  <span class="syn-prop">status</span>: <span class="syn-string">"Ready for Internships"</span>,
-  <span class="syn-prop">stack</span>: [
-    <span class="syn-string">"React"</span>, <span class="syn-string">"TypeScript"</span>, <span class="syn-string">"Vite"</span>, 
-    <span class="syn-string">"Supabase"</span>, <span class="syn-string">"Tailwind/CSS"</span>
-  ],
-  <span class="syn-prop">passionateAbout</span>: <span class="syn-string">"Pixel-perfect UI to production"</span>
-};</code></pre>
-              </div>
-
-              <!-- Tab 2: stack.json -->
-              <div class="console-panel" id="panel-json">
-                <pre class="console-code"><code>{
-  <span class="syn-prop">"frontend"</span>: [<span class="syn-string">"React"</span>, <span class="syn-string">"TypeScript"</span>, <span class="syn-string">"HTML5"</span>, <span class="syn-string">"CSS3"</span>],
-  <span class="syn-prop">"stateAndDb"</span>: [<span class="syn-string">"Supabase"</span>, <span class="syn-string">"Firebase"</span>],
-  <span class="syn-prop">"design"</span>: [<span class="syn-string">"Figma"</span>, <span class="syn-string">"FigJam"</span>, <span class="syn-string">"Design Systems"</span>],
-  <span class="syn-prop">"aiTools"</span>: [<span class="syn-string">"Claude Code"</span>, <span class="syn-string">"Cursor"</span>, <span class="syn-string">"v0"</span>],
-  <span class="syn-prop">"deployedApps"</span>: <span class="syn-num">6</span>,
-  <span class="syn-prop">"hackathonWins"</span>: <span class="syn-num">2</span>
-}</code></pre>
-              </div>
-            </div>
-
-            <div class="console-status-bar">
-              <div class="status-left">
-                <span class="ready-indicator"></span>
-                <span>TypeScript 5.4 · Ready to deploy</span>
-              </div>
-              <div class="status-right">
-                <span>UTF-8</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── ABOUT SECTION ── -->
-    <section class="section alt reveal" id="about">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">About Me</span>
-            <h2 class="section-title">Shipping real products, learning fast.</h2>
-          </div>
-          <p class="section-desc">
-            Frontend developer and product engineer passionate about turning conceptual wireframes into accessible, high-performance web applications.
-          </p>
-        </div>
-
-        <div class="about-layout">
-          <div class="about-card reveal">
-            <p>
-              I'm <strong>Bharath A</strong>, a frontend developer and UI/UX designer based in <strong>Mysuru, India</strong>. I have built and deployed <strong>6+ production web applications</strong> spanning responsive consumer tools, full-stack React products, and rapid hackathon MVPs.
-            </p>
-            <p>
-              I actively integrate modern AI-assisted engineering workflows — Claude Code, Cursor, Copilot, Windsurf, and v0 — allowing me to ship features at high velocity while maintaining full control over architecture, maintainability, and accessibility.
-            </p>
-            <p>
-              Currently pursuing my <strong>B.Tech in Computer Science</strong> at Vidyavardhaka College of Engineering (GPA 8.0). Certified in <strong>Google UX Design</strong>. Fluent in English, Tamil, Kannada, and Hindi.
-            </p>
-          </div>
-
-          <div class="about-traits reveal reveal-d1">
-            <div class="trait-item">
-              <div class="trait-icon-box green">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
-              <div class="trait-content">
-                <h4>Build &amp; Ship Mindset</h4>
-                <p>From initial PRD and wireframes to production deployment on Vercel and GitHub.</p>
-              </div>
-            </div>
-
-            <div class="trait-item">
-              <div class="trait-icon-box blue">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-              </div>
-              <div class="trait-content">
-                <h4>Design Systems &amp; UX</h4>
-                <p>Google UX certified. Designing clean token systems, responsive grids, and micro-interactions in Figma.</p>
-              </div>
-            </div>
-
-            <div class="trait-item">
-              <div class="trait-icon-box coral">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-              </div>
-              <div class="trait-content">
-                <h4>AI-Augmented Engineering</h4>
-                <p>Using next-generation dev tools (Cursor, Claude Code, v0) to accelerate iteration without sacrificing code quality.</p>
-              </div>
-            </div>
-
-            <div class="trait-item">
-              <div class="trait-icon-box amber">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </div>
-              <div class="trait-content">
-                <h4>Full-Stack Capabilities</h4>
-                <p>Connecting modern React frontends with Supabase and Firebase authentication, databases, and APIs.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Education & Certifications -->
-        <div class="edu-cert-grid">
-          <div class="panel reveal">
-            <div class="panel-header">
-              <span class="panel-label">Education</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </div>
-            <div class="edu-timeline">
-              <div class="edu-card">
-                <h4>B.Tech Computer Science</h4>
-                <div class="edu-sub">Vidyavardhaka College of Engineering, Mysuru · 2025–2029</div>
-                <span class="edu-badge">GPA: 8.0</span>
-              </div>
-              <div class="edu-card">
-                <h4>Pre-University (PCMC)</h4>
-                <div class="edu-sub">GCIS PU College, Bangalore · 2023–2025</div>
-                <span class="edu-badge">Score: 87%</span>
-              </div>
-              <div class="edu-card">
-                <h4>Secondary School — CBSE (Grade 10)</h4>
-                <div class="edu-sub">Indian Public School, Bangalore · 2022–2023</div>
-                <span class="edu-badge">Score: 77%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel reveal reveal-d1">
-            <div class="panel-header">
-              <span class="panel-label">Certifications</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-            </div>
-            <div class="cert-list">
-              <a href="https://coursera.org/share/4ebbf4113222090a40646535e61a8827" target="_blank" rel="noreferrer" class="cert-card" aria-label="Google UX Design Certificate">
-                <div class="cert-icon blue"></div>
-                <div class="cert-info">
-                  <h4>Google UX Design Professional Certificate</h4>
-                  <span>Google · Coursera · 2026</span>
-                </div>
-              </a>
-              <a href="https://www.coursera.org/verify/specialization/MKQW1I52MNSA" target="_blank" rel="noreferrer" class="cert-card" aria-label="Python Programming Specialization Certificate">
-                <div class="cert-icon amber"></div>
-                <div class="cert-info">
-                  <h4>Introduction to Programming with Python</h4>
-                  <span>Logical Operations · Coursera · 2026</span>
-                </div>
-              </a>
-              <a href="https://coursera.org/share/e895783a5111102124817b25f7b11a9c" target="_blank" rel="noreferrer" class="cert-card" aria-label="C Programming Fundamentals Certificate">
-                <div class="cert-icon coral"></div>
-                <div class="cert-info">
-                  <h4>C for Everyone: Programming Fundamentals</h4>
-                  <span>Coursera · 2025</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Achievements -->
-        <div class="achievements-grid">
-          <div class="ach-card reveal">
-            <span class="ach-tag gold">1st Place</span>
-            <h4>Chamber of Secrets</h4>
-            <p>Magnovite Fest 2025, Christ University Bangalore · ₹10,000 award</p>
-          </div>
-          <div class="ach-card reveal reveal-d1">
-            <span class="ach-tag bronze">3rd Place</span>
-            <h4>Escape Rooms</h4>
-            <p>Magnovite Fest 2025, Christ University Bangalore · ₹5,000 award</p>
-          </div>
-          <div class="ach-card reveal reveal-d2">
-            <span class="ach-tag blue">Hackathon MVP</span>
-            <h4>Vibeathon 2026</h4>
-            <p>Built JeevanAid — offline-first PWA for rural Indian emergency first-aid</p>
-          </div>
-          <div class="ach-card reveal reveal-d3">
-            <span class="ach-tag blue">Hackathon MVP</span>
-            <h4>HACK-AI-THON VVCE</h4>
-            <p>Designed, built &amp; deployed Findly in a intense 36-hour sprint</p>
-          </div>
-        </div>
+        <figure>
+          <canvas id="knot" width="960" height="960" tabindex="0" role="slider" aria-label="Rotate trefoil sculpture" aria-valuemin="0" aria-valuemax="359" aria-valuenow="18"></canvas>
+          <figcaption><span>Fig. 01 / Trefoil</span><span>↔ Drag to rotate</span></figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- ── PROJECTS SECTION ── -->
-    <section class="section reveal" id="work">
+    <section class="section" id="work">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Featured Work</span>
-            <h2 class="section-title">Projects with live demos &amp; code.</h2>
-          </div>
-          <p class="section-desc">
-            Every project below is deployed, functional, and open-source. Explore the live preview or inspect the codebase directly on GitHub.
-          </p>
+        <div class="work-heading">
+          <h2 class="section-title">Selected work</h2>
+          <span class="index">[ 06 projects ]</span>
         </div>
 
         <!-- Featured Projects Grid -->
         <div class="projects-featured">
-          <article class="project-card featured-dark reveal">
+          <article class="project-card reveal">
+            <div class="cover" aria-hidden="true"><b><svg viewBox="0 0 48 48" fill="currentColor"><path d="M2 8h19l10 16-10 16H2l10-16zm24 0h10l10 16-10 16H26l10-16z"/></svg>ShiftIn</b></div>
             <div class="project-meta">Hyperlocal Job Platform</div>
             <h3 class="project-title">ShiftIn</h3>
             <p class="project-desc">
@@ -2099,6 +1609,7 @@
           </article>
 
           <article class="project-card reveal reveal-d1">
+            <div class="cover health" aria-hidden="true"><b><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M1 24h10l7-18 10 36 7-18h12"/></svg>HealthTrack</b></div>
             <div class="project-meta">Health &amp; Wellness Monitoring</div>
             <h3 class="project-title">HealthTrack</h3>
             <p class="project-desc">
@@ -2195,13 +1706,196 @@
       </div>
     </section>
 
+    <!-- ── ABOUT SECTION ── -->
+    <section class="section alt" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">About Me</span>
+            <h2 class="section-title">About me</h2>
+          </div>
+          <p class="section-desc">
+            Frontend developer and product engineer passionate about turning conceptual wireframes into accessible, high-performance web applications.
+          </p>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-card reveal">
+            <p>
+              I'm <strong>Bharath A</strong>, a frontend developer and UI/UX designer based in <strong>Mysuru, India</strong>. I have built and deployed <strong>6+ production web applications</strong> spanning responsive consumer tools, full-stack React products, and rapid hackathon MVPs.
+            </p>
+            <p>
+              I actively integrate modern AI-assisted engineering workflows — Claude Code, Cursor, Copilot, Windsurf, and v0 — allowing me to ship features at high velocity while maintaining full control over architecture, maintainability, and accessibility.
+            </p>
+            <p>
+              Currently pursuing my <strong>B.Tech in Computer Science</strong> at Vidyavardhaka College of Engineering (GPA 8.0). Certified in <strong>Google UX Design</strong>. Fluent in English, Tamil, Kannada, and Hindi.
+            </p>
+          </div>
+
+        <div class="code-console-wrapper">
+          <div class="console-aura"></div>
+          <div class="code-console">
+            <div class="console-header">
+              <div class="window-controls">
+                <span class="win-btn win-close"></span>
+                <span class="win-btn win-min"></span>
+                <span class="win-btn win-max"></span>
+              </div>
+              <div class="console-tabs">
+                <button class="console-tab active" data-panel="panel-ts" type="button">bharath.ts</button>
+                <button class="console-tab" data-panel="panel-json" type="button">stack.json</button>
+              </div>
+              <button class="copy-code-btn" id="copyCodeBtn" type="button" aria-label="Copy code snippet">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <div class="console-body">
+              <!-- Tab 1: bharath.ts -->
+              <div class="console-panel active" id="panel-ts">
+                <pre class="console-code"><code><span class="syn-comment">// Personal Profile &amp; Core Strengths</span>
+<span class="syn-keyword">interface</span> <span class="syn-var">Developer</span> {
+  <span class="syn-prop">name</span>: <span class="syn-var">string</span>;
+  <span class="syn-prop">role</span>: <span class="syn-var">string</span>;
+  <span class="syn-prop">location</span>: <span class="syn-var">string</span>;
+  <span class="syn-prop">status</span>: <span class="syn-var">string</span>;
+  <span class="syn-prop">stack</span>: <span class="syn-var">string</span>[];
+  <span class="syn-prop">passionateAbout</span>: <span class="syn-var">string</span>;
+}
+
+<span class="syn-keyword">export const</span> <span class="syn-var">bharath</span>: <span class="syn-var">Developer</span> = {
+  <span class="syn-prop">name</span>: <span class="syn-string">"Bharath A"</span>,
+  <span class="syn-prop">role</span>: <span class="syn-string">"Frontend Developer &amp; UI/UX"</span>,
+  <span class="syn-prop">location</span>: <span class="syn-string">"Mysuru, Karnataka, India"</span>,
+  <span class="syn-prop">status</span>: <span class="syn-string">"Ready for Internships"</span>,
+  <span class="syn-prop">stack</span>: [
+    <span class="syn-string">"React"</span>, <span class="syn-string">"TypeScript"</span>, <span class="syn-string">"Vite"</span>,
+    <span class="syn-string">"Supabase"</span>, <span class="syn-string">"Tailwind/CSS"</span>
+  ],
+  <span class="syn-prop">passionateAbout</span>: <span class="syn-string">"Pixel-perfect UI to production"</span>
+};</code></pre>
+              </div>
+
+              <!-- Tab 2: stack.json -->
+              <div class="console-panel" id="panel-json">
+                <pre class="console-code"><code>{
+  <span class="syn-prop">"frontend"</span>: [<span class="syn-string">"React"</span>, <span class="syn-string">"TypeScript"</span>, <span class="syn-string">"HTML5"</span>, <span class="syn-string">"CSS3"</span>],
+  <span class="syn-prop">"stateAndDb"</span>: [<span class="syn-string">"Supabase"</span>, <span class="syn-string">"Firebase"</span>],
+  <span class="syn-prop">"design"</span>: [<span class="syn-string">"Figma"</span>, <span class="syn-string">"FigJam"</span>, <span class="syn-string">"Design Systems"</span>],
+  <span class="syn-prop">"aiTools"</span>: [<span class="syn-string">"Claude Code"</span>, <span class="syn-string">"Cursor"</span>, <span class="syn-string">"v0"</span>],
+  <span class="syn-prop">"deployedApps"</span>: <span class="syn-num">6</span>,
+  <span class="syn-prop">"hackathonWins"</span>: <span class="syn-num">2</span>
+}</code></pre>
+              </div>
+            </div>
+
+            <div class="console-status-bar">
+              <div class="status-left">
+                <span class="ready-indicator"></span>
+                <span>TypeScript 5.4 · Ready to deploy</span>
+              </div>
+              <div class="status-right">
+                <span>UTF-8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Education & Certifications -->
+        <div class="edu-cert-grid">
+          <div class="panel reveal">
+            <div class="panel-header">
+              <span class="panel-label">Education</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="edu-timeline">
+              <div class="edu-card">
+                <h4>B.Tech Computer Science</h4>
+                <div class="edu-sub">Vidyavardhaka College of Engineering, Mysuru · 2025–2029</div>
+                <span class="edu-badge">GPA: 8.0</span>
+              </div>
+              <div class="edu-card">
+                <h4>Pre-University (PCMC)</h4>
+                <div class="edu-sub">GCIS PU College, Bangalore · 2023–2025</div>
+                <span class="edu-badge">Score: 87%</span>
+              </div>
+              <div class="edu-card">
+                <h4>Secondary School — CBSE (Grade 10)</h4>
+                <div class="edu-sub">Indian Public School, Bangalore · 2022–2023</div>
+                <span class="edu-badge">Score: 77%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel reveal reveal-d1">
+            <div class="panel-header">
+              <span class="panel-label">Certifications</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
+            <div class="cert-list">
+              <a href="https://coursera.org/share/4ebbf4113222090a40646535e61a8827" target="_blank" rel="noreferrer" class="cert-card" aria-label="Google UX Design Certificate">
+                <div class="cert-icon blue"></div>
+                <div class="cert-info">
+                  <h4>Google UX Design Professional Certificate</h4>
+                  <span>Google · Coursera · 2026</span>
+                </div>
+              </a>
+              <a href="https://www.coursera.org/verify/specialization/MKQW1I52MNSA" target="_blank" rel="noreferrer" class="cert-card" aria-label="Python Programming Specialization Certificate">
+                <div class="cert-icon amber"></div>
+                <div class="cert-info">
+                  <h4>Introduction to Programming with Python</h4>
+                  <span>Logical Operations · Coursera · 2026</span>
+                </div>
+              </a>
+              <a href="https://coursera.org/share/e895783a5111102124817b25f7b11a9c" target="_blank" rel="noreferrer" class="cert-card" aria-label="C Programming Fundamentals Certificate">
+                <div class="cert-icon coral"></div>
+                <div class="cert-info">
+                  <h4>C for Everyone: Programming Fundamentals</h4>
+                  <span>Coursera · 2025</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="achievements-grid">
+          <div class="ach-card reveal">
+            <span class="ach-tag gold">1st Place</span>
+            <h4>Chamber of Secrets</h4>
+            <p>Magnovite Fest 2025, Christ University Bangalore · ₹10,000 award</p>
+          </div>
+          <div class="ach-card reveal reveal-d1">
+            <span class="ach-tag bronze">3rd Place</span>
+            <h4>Escape Rooms</h4>
+            <p>Magnovite Fest 2025, Christ University Bangalore · ₹5,000 award</p>
+          </div>
+          <div class="ach-card reveal reveal-d2">
+            <span class="ach-tag blue">Hackathon MVP</span>
+            <h4>Vibeathon 2026</h4>
+            <p>Built JeevanAid — offline-first PWA for rural Indian emergency first-aid</p>
+          </div>
+          <div class="ach-card reveal reveal-d3">
+            <span class="ach-tag blue">Hackathon MVP</span>
+            <h4>HACK-AI-THON VVCE</h4>
+            <p>Designed, built &amp; deployed Findly in a intense 36-hour sprint</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── SKILLS SECTION ── -->
-    <section class="section alt reveal" id="skills">
+    <section class="section alt" id="skills">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="eyebrow">Technical Arsenal</span>
-            <h2 class="section-title">Tools &amp; technologies I build with.</h2>
+            <h2 class="section-title">My toolkit</h2>
           </div>
           <p class="section-desc">
             A battle-tested stack combining modern web frameworks, UI/UX systems, database backends, and AI-accelerated dev tools.
@@ -2299,7 +1993,7 @@
     </section>
 
     <!-- ── CONTACT SECTION ── -->
-    <section class="section reveal" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="contact-banner">
           <div class="contact-info">
@@ -2412,7 +2106,7 @@
             revealObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
 
       revealElements.forEach((el) => revealObserver.observe(el));
     } else {
@@ -2509,7 +2203,7 @@
     }, { passive: true });
 
     backToTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     });
 
     // ── DEVELOPER CONSOLE TABS ──
@@ -2571,5 +2265,6 @@
       });
     });
   </script>
+  <script src="trefoil.js"></script>
 </body>
 </html>
