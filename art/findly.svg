@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Arial, sans-serif">
+  <title>Findly document search</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ffbd86"/><stop offset="1" stop-color="#fd7956"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0b0b25" flood-opacity=".24"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v360H0z"/>
+  <g transform="translate(300 182)" filter="url(#shadow)">
+    <path fill="#45231e" d="M-126-64q0-16 16-16h48l19 16h152q16 0 16 16V82h-251Z"/>
+    <g transform="rotate(-13)">
+      <rect x="-88" y="-116" width="136" height="184" rx="8" fill="#ffdec8"/>
+      <path d="M-70-95h65m-65 14h95m-95 14h95" stroke="#cda88d" stroke-width="5"/>
+    </g>
+    <g transform="rotate(9)">
+      <rect x="-38" y="-130" width="132" height="176" rx="8" fill="white"/>
+      <path d="M-20-104h65m-65 16h96m-96 16h96m-96 16h62" stroke="#d9ccc1" stroke-width="6"/>
+    </g>
+    <path d="M-136-23q-2-16 14-16h244q16 0 14 16l-10 109q-1 14-16 14h-220q-15 0-16-14Z" fill="#ffdb78"/>
+    <text text-anchor="middle" y="44" fill="#382616" font-weight="bold" font-size="62" letter-spacing="-4">Findly</text>
+    <g transform="translate(135 51) rotate(-8)" stroke="#382616" stroke-width="11">
+      <circle r="39" fill="#fff" fill-opacity=".55"/><path d="M29 29l37 37" stroke-width="18" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

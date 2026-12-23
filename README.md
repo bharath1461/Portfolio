@@ -8,11 +8,12 @@ Personal developer portfolio website showcasing deployed web applications, desig
 
 ## Key Highlights
 
-- **Interactive Developer Console**: Modern IDE sandbox in the hero section featuring interactive tabs (`bharath.ts` & `stack.json`) with syntax highlighting and one-click code copying.
-- **Clean Motion & Micro-Interactions**: Smooth staggered scroll-reveal animations via IntersectionObserver, scroll-spy navbar highlighting, and interactive card hover physics.
-- **Mobile-Friendly UI**: Touch-first responsive navigation drawer with animated hamburger morphing, backdrop blur, and fluid layouts down to 360px viewports.
-- **Quick-Copy Contact**: Direct one-tap clipboard copy for email and phone with floating toast notifications.
-- **Zero-Build & Lightweight**: Pure semantic HTML5, CSS3 variables, and vanilla JavaScript for optimal performance and effortless GitHub Pages hosting.
+- The main portfolio features a rotatable trefoil sculpture and interactive developer console.
+- The alternate pixel edition features a responsive landscape with daylight and night modes, drawn locally in `landscape.js`.
+- Six original SVG project covers with a compact list option, live demos and source links.
+- Keyboard-friendly navigation and expandable education, certification and award details.
+- One-click copying for email and phone, with a manual fallback.
+- Both editions run without a build step or JavaScript dependencies.
 
 ## Featured Projects
 
@@ -26,7 +27,7 @@ Personal developer portfolio website showcasing deployed web applications, desig
 ## Tech Stack
 
 - **Frontend**: HTML5, CSS3 (Custom Design System, Flexbox, Grid), Vanilla JavaScript (ES6+)
-- **Typography**: Plus Jakarta Sans, Fira Code
+- **Typography**: Plus Jakarta Sans and Fira Code on the homepage, system fonts in the pixel edition
 - **Deployment**: GitHub Pages
 
 ## Local Development

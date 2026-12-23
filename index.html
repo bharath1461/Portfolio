@@ -144,8 +144,29 @@
       line-height: 1;
     }
 
-    .brand span {
+    .brand a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .pixel-link {
+      width: 44px;
       color: #f1430e;
+    }
+
+    .pixel-link span {
+      transition: transform 180ms var(--ease);
+      transform-origin: 50% 80%;
+    }
+
+    .pixel-link:is(:hover, :focus-visible, :active) span {
+      transform: translate(4px, -3px) scale(2);
+      color: #7052c9;
+    }
+
+    .pixel-link:focus-visible {
+      outline: 2px solid #7052c9;
     }
 
     .nav-links {
@@ -1499,7 +1520,10 @@
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <nav class="container nav" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Bharath A homepage">Bharath A<span aria-hidden="true">.</span></a>
+      <div class="brand">
+        <a href="#top" aria-label="Bharath A homepage">Bharath A</a>
+        <a class="pixel-link" href="pixel.html" aria-label="Explore the pixel edition" title="A little secret"><span aria-hidden="true">.</span></a>
+      </div>
 
       <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
         <div class="hamburger-icon">

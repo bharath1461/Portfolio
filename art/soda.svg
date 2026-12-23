@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Arial, sans-serif">
+  <title>Speed Sodas</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ff5679"/><stop offset="1" stop-color="#cc133f"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0b0b25" flood-opacity=".24"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v360H0z"/>
+  <path d="M0 20 600 250v70L0 114zm0 200 600-78v34L0 344z" fill="#ff946b"/>
+  <g font-size="154" font-weight="900" letter-spacing="-10" fill="#ffeaa5" font-style="italic" transform="rotate(-9 300 180)">
+    <text x="21" y="230">SPEED</text>
+  </g>
+  <defs><linearGradient id="can"><stop stop-color="#b23a02"/><stop offset=".25" stop-color="#ff8f23"/><stop offset=".5" stop-color="#ffca57"/><stop offset=".82" stop-color="#f96713"/><stop offset="1" stop-color="#be3406"/></linearGradient></defs>
+  <g transform="translate(304 180) rotate(18)" filter="url(#shadow)">
+    <path d="M-48-132H48L60-111v222l-12 21h-96l-12-21v-222Z" fill="url(#can)"/>
+    <path d="M-48-132H48M-48 132H48" stroke="#dedee4" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-60-40 60-91 8-20h52L-60 86l47-88h-47" fill="#fff190"/>
+    <text transform="rotate(-87)" y="21" x="-100" font-weight="900" font-size="61" letter-spacing="-5" fill="#c8133a" font-style="italic">SPEED</text>
+    <text x="-28" y="111" fill="#600725" letter-spacing="3" font-size="11">SODAS</text>
+  </g>
+</svg>

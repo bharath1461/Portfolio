@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Arial, sans-serif">
+  <title>ShiftIn job listings concept</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#c9f968"/><stop offset="1" stop-color="#81d653"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0b0b25" flood-opacity=".24"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v360H0z"/>
+  <g transform="rotate(-18 300 180)" stroke="#4a8a38" fill="none" opacity=".25">
+    <path stroke-width="5" d="M-80 56H174V-98m-245 324H72l180-154h345l86 57M293 18v188l130 155h256M58-100v240l450 310M491-121v520M-100 392l103-90h250L655 8M355 501V-78"/>
+    <path d="M-55 20h751M-55 112h751M-55 264h751M-55 327h751M142-81v496M392-81v496M531-81v496M570-81v496"/>
+  </g>
+  <g transform="translate(76 132)" fill="#182418">
+    <path d="M0 0h22l15 23-15 23H0l15-23zm28 0h11l15 23-15 23H28l15-23z"/>
+    <text y="108" font-weight="700" font-size="61" letter-spacing="-4">ShiftIn</text>
+  </g>
+  <g transform="translate(298 40) rotate(9 110 169)" filter="url(#shadow)">
+    <rect width="224" height="423" rx="35" fill="#131a13"/>
+    <rect x="7" y="7" width="210" height="409" rx="30" fill="#f5f6ee"/>
+    <rect x="80" y="14" width="65" height="15" rx="9"/>
+    <text x="24" y="58" font-size="12">Mysuru, IN</text>
+    <text x="24" y="90" font-size="25" font-weight="700" letter-spacing="-1">Nearby jobs</text>
+    <path stroke="#152014" stroke-width="2" d="M183 48h14m-14 5h14"/>
+    <rect x="23" y="105" width="71" height="22" rx="11" fill="#b6ee64"/>
+    <text x="38" y="120" font-size="11">All jobs</text>
+    <text x="111" y="120" font-size="11">Part-time</text>
+    <g transform="translate(20 140)">
+      <rect width="184" height="108" rx="15" fill="white"/>
+      <circle cx="26" cy="27" r="15" fill="#f9d3a5"/>
+      <path d="M19 22h12v5q0 6-6 6t-6-6zm12 2q8 0 0 6" fill="none" stroke="#763b1b" stroke-width="2"/>
+      <text x="50" y="26" font-size="14" font-weight="bold">Barista</text><text x="50" y="40" font-size="10">1.2 km away</text>
+      <rect x="13" y="62" width="158" height="32" rx="16" fill="#182418"/>
+      <text x="67" y="82" font-size="11" fill="white">View job</text>
+      <rect y="118" width="184" height="108" rx="15" fill="white"/>
+      <circle cx="26" cy="145" r="15" fill="#dee0ff"/>
+      <text x="50" y="145" font-size="14" font-weight="bold">Tutor</text><text x="50" y="159" font-size="10">2 km away</text>
+    </g>
+  </g>
+</svg>

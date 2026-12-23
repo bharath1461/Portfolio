@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Arial, sans-serif">
+  <title>Mysuru Unexplored</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#82d5e0"/><stop offset="1" stop-color="#ffeda9"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0b0b25" flood-opacity=".24"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v360H0z"/>
+  <circle cx="438" cy="192" r="99" fill="#ffedb0"/>
+  <path d="M0 180Q100 126 233 230Q390 164 486 210L600 157V360H0" fill="#609b93"/>
+  <path d="M0 199Q184 200 284 270T600 193V360H0" fill="#267a73"/>
+  <g fill="#063c41">
+    <text text-anchor="middle" x="300" y="117" font-size="84" font-family="Georgia,serif" letter-spacing="-5">Mysuru</text>
+    <text x="304" y="151" font-size="16" text-anchor="middle" letter-spacing="9">UNEXPLORED</text>
+    <path d="M0 244q75-19 227 33t373-15v98H0"/>
+    <path d="M460 286v-18h-10v-6h6v-10h-4v-5h7v-9h-3v-5h7v-9h-3v-5h7v-8h-2v-5h7v-9h-2v-4h6v-7h-2v-4h6v-7h24v7h6v4h-2v7h6v4h-2v9h7v5h-2v8h7v5h-3v9h7v5h-3v9h7v5h-4v10h6v6h-10v18Z"/>
+  </g>
+  <path d="M40 360Q50 315 244 304T314 276Q479 303 315 319T262 360" fill="#ffd392"/>
+  <path d="M75 170q12-2 17 6 4-10 15-11m4-15q8 0 12 6 4-9 10-10" stroke="#135355" fill="none" stroke-width="3"/>
+</svg>

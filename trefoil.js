@@ -8,51 +8,101 @@ const points = Array.from({length: 360}, (_, i) => {
   return [r*Math.cos(2*t), r*Math.sin(2*t), 1.25*Math.sin(3*t)];
 });
 
-function draw(angle) {
-  const a = angle * tau / 360;
-  const size = canvas.width;
-  ctx.clearRect(0, 0, size, size);
-  ctx.save();
-  ctx.translate(size/2, size/2);
-  ctx.scale(size/8.4, size/8.4);
-  ctx.rotate(-0.32);
-  const discs = points.map(([x,y,z]) => {
-    const u = x*Math.cos(a) + z*Math.sin(a);
-    const v = z*Math.cos(a) - x*Math.sin(a);
-    return [u, y*0.94 - v*0.34, v*0.94 + y*0.34];
-  });
-  discs.sort((a,b) => a[2]-b[2]);
-  const paint = ctx.createRadialGradient(-0.34,-0.42,0,0,0,0.81);
-  paint.addColorStop(0, "#ffac77");
-  paint.addColorStop(0.5, "#ff5019");
-  paint.addColorStop(0.84, "#fa3606");
-  paint.addColorStop(1, "#ae1b00");
-  ctx.lineWidth = 0.012;
-  for (const [x,y,z] of discs) {
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.fillStyle = paint;
-    ctx.beginPath();
-    ctx.arc(0,0,0.8,0,tau);
-    ctx.fill();
-    ctx.fillStyle = "rgba(59,5,0," + Math.max(0,0.17-z*0.14) + ")";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(80,12,0,0.56)";
-    ctx.stroke();
-    ctx.restore();
+// Cache the lighting once per resolution instead of painting 360 gradients per frame.
+const levels = 40;
+const sprites = new Map();
+function discAtlas(size) {
+  if (sprites.has(size)) return sprites.get(size);
+  const radius = size * 0.8 / 8.4;
+  const cell = 2 * Math.ceil(radius + 2);
+  const atlas = document.createElement("canvas");
+  atlas.width = cell * 8;
+  atlas.height = cell * 5;
+  const brush = atlas.getContext("2d");
+  for (let i = 0; i < levels; i++) {
+    brush.setTransform(1, 0, 0, 1, (i % 8 + .5) * cell, (Math.floor(i / 8) + .5) * cell);
+    brush.scale(size / 8.4, size / 8.4);
+    brush.rotate(-0.32);
+    const paint = brush.createRadialGradient(-.34, -.42, 0, 0, 0, .81);
+    paint.addColorStop(0, "#ffac77");
+    paint.addColorStop(.5, "#ff5019");
+    paint.addColorStop(.84, "#fa3606");
+    paint.addColorStop(1, "#ae1b00");
+    brush.beginPath();
+    brush.arc(0, 0, .8, 0, tau);
+    brush.fillStyle = paint;
+    brush.fill();
+    brush.fillStyle = `rgba(59,5,0,${i / 60})`;
+    brush.fill();
+    brush.lineWidth = .012;
+    brush.strokeStyle = "rgba(80,12,0,.56)";
+    brush.stroke();
   }
-  ctx.restore();
+  // Keep only the current viewport's resting and drag sizes.
+  if (sprites.size >= 2) sprites.clear();
+  sprites.set(size, { atlas, cell });
+  return sprites.get(size);
+}
+
+const discs = points.map(() => ({x: 0, y: 0, z: 0}));
+const depthOrder = discs.slice();
+const tiltCos = Math.cos(-.32);
+const tiltSin = Math.sin(-.32);
+let displayWidth = canvas.clientWidth;
+function draw(angle) {
+  const dragging = pointer != null;
+  const ratio = Math.min(devicePixelRatio, dragging ? 1.25 : 2);
+  const size = Math.min(dragging ? 600 : 960, Math.round(displayWidth * ratio));
+  if (!size) return;
+  if (canvas.width !== size) {
+    canvas.width = canvas.height = size;
+  } else {
+    ctx.clearRect(0, 0, size, size);
+  }
+  const {atlas, cell} = discAtlas(size);
+  const cos = Math.cos(angle * tau / 360);
+  const sin = Math.sin(angle * tau / 360);
+  const offset = (size - cell) / 2;
+  for (let i = 0; i < points.length; i++) {
+    const [x,y,z] = points[i];
+    const u = x*cos + z*sin;
+    const v = z*cos - x*sin;
+    const projected = y*.94 - v*.34;
+    const disc = discs[i];
+    disc.x = Math.round(offset + (u*tiltCos - projected*tiltSin)*size/8.4);
+    disc.y = Math.round(offset + (u*tiltSin + projected*tiltCos)*size/8.4);
+    disc.z = v*.94 + y*.34;
+  }
+  depthOrder.sort((a,b) => a.z - b.z);
+  for (const disc of depthOrder) {
+    const shade = Math.max(0, Math.min(levels - 1, Math.round((.17 - disc.z*.14)*60)));
+    ctx.drawImage(atlas, shade%8*cell, Math.floor(shade/8)*cell, cell, cell,
+      disc.x, disc.y, cell, cell);
+  }
+}
+
+let pending = false;
+function scheduleDraw() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => {
+    pending = false;
+    canvas.setAttribute("aria-valuenow", angle);
+    draw(angle);
+  });
 }
 
 let pointer;
 let start;
 let angle = 18;
 function rotate(value) {
-  angle = (Math.round(value)%360+360)%360;
-  canvas.setAttribute("aria-valuenow", angle);
-  draw(angle);
+  const next = (Math.round(value)%360+360)%360;
+  if (angle === next) return;
+  angle = next;
+  scheduleDraw();
 }
 canvas.addEventListener("pointerdown", e => {
+  if (!e.isPrimary || e.button !== 0) return;
   pointer = e.pointerId;
   start = angle - e.clientX*0.6;
   canvas.setPointerCapture(pointer);
@@ -60,7 +110,11 @@ canvas.addEventListener("pointerdown", e => {
 canvas.addEventListener("pointermove", e => {
   if (pointer === e.pointerId) rotate(start + e.clientX*0.6);
 });
-canvas.addEventListener("lostpointercapture", () => { pointer = null; });
+canvas.addEventListener("lostpointercapture", e => {
+  if (pointer !== e.pointerId) return;
+  pointer = null;
+  scheduleDraw();
+});
 canvas.addEventListener("keydown", e => {
   const keys = {ArrowLeft:angle-5, ArrowDown:angle-5, ArrowRight:angle+5, ArrowUp:angle+5, Home:0, End:359};
   if (Object.hasOwn(keys,e.key)) {
@@ -68,4 +122,9 @@ canvas.addEventListener("keydown", e => {
     rotate(keys[e.key]);
   }
 });
-rotate(angle);
+new ResizeObserver(() => {
+  if (canvas.clientWidth === displayWidth) return;
+  displayWidth = canvas.clientWidth;
+  scheduleDraw();
+}).observe(canvas);
+draw(angle);
