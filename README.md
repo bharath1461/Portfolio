@@ -9,7 +9,7 @@ Personal developer portfolio website showcasing deployed web applications, desig
 ## Key Highlights
 
 - The main portfolio features a rotatable trefoil sculpture and interactive developer console.
-- The alternate pixel edition features a responsive landscape with daylight and night modes, drawn locally in `landscape.js`.
+- The alternate pixel edition features a tappable pixel egg and day and night modes in `bonus.js`.
 - Six original SVG project covers with a compact list option, live demos and source links.
 - Keyboard-friendly navigation and expandable education, certification and award details.
 - One-click copying for email and phone, with a manual fallback.
