@@ -1,0 +1,6 @@
+.cover:has(img[src*="shiftin.svg"]) {
+  background: repeating-radial-gradient(ellipse at 90% 150%,transparent 0 15px,#2223 16px 17px),#d5f663;
+}
+.cover:has(img[src*="healthtrack.svg"]) { background: #124cec url("art/health-print.webp") center / cover; }
+.cover:has(img[src*="findly.svg"]) { background: #ffce28 url("art/library-print.webp") center / cover; }
+.cover:has(img[src*="mysuru.svg"]) { background: #dc351e url("art/travel-print.webp") center / cover; }

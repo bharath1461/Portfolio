@@ -1450,26 +1450,12 @@
     }
     .index { color: var(--primary); }
     .cover {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 2.35;
-      margin: -25px -25px 24px;
-      border-radius: 12px 12px 0 0;
+      margin: -24px -24px 24px;
+      border-radius: 11px 11px 0 0;
       overflow: hidden;
-      position: relative;
-      background: repeating-radial-gradient(ellipse at 90% 150%,transparent 0 15px,#2223 16px 17px),#d5f663;
+      border-bottom: 1px solid var(--line);
     }
-    .cover b {
-      display: flex;
-      align-items: center;
-      gap: .23em;
-      font: 800 clamp(2rem,4.4vw,3.6rem)/1 Arial,sans-serif;
-      letter-spacing: -.065em;
-      transition: transform .45s var(--ease);
-    }
-    .project-card:hover .cover b { transform: scale(1.06); }
-    .cover svg { width: 1.1em; height: 1.1em; }
-    .health { background: repeating-linear-gradient(115deg,#ffffff12 0 1px,transparent 1px 18px),linear-gradient(130deg,#221a85,#6356ff); color: white; }
+    .cover img { display: block; width: 100%; height: auto; aspect-ratio: 2.35; object-fit: cover; }
     .code-console-wrapper, .about-layout > *, .contact-banner > *, .contact-row-main { min-width: 0; }
     .contact-row-main { overflow-wrap: anywhere; }
     .nav-links { max-height: calc(100dvh - 72px); overflow-y: auto; }
@@ -1487,7 +1473,6 @@
       .hero-actions .btn { font-size: .86rem; padding-inline: 12px; }
       figure { width: min(100%,390px); margin: auto; }
       .card-actions .btn { flex: 1; padding-inline: 8px; font-size: .88rem; }
-      .cover b { font-size: clamp(2rem,9vw,3.6rem); }
       .work-heading { padding-top: 24px; }
       .index { font-size: 10px; }
     }
@@ -1498,6 +1483,7 @@
       .contact-banner { padding-inline: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="posters.css">
 </head>
 
 <body>
@@ -1607,7 +1593,7 @@
         <!-- Featured Projects Grid -->
         <div class="projects-featured">
           <article class="project-card reveal">
-            <div class="cover" aria-hidden="true"><b><svg viewBox="0 0 48 48" fill="currentColor"><path d="M2 8h19l10 16-10 16H2l10-16zm24 0h10l10 16-10 16H26l10-16z"/></svg>ShiftIn</b></div>
+            <div class="cover"><img src="art/shiftin.svg?v=print2" alt="" width="705" height="300" loading="lazy"></div>
             <div class="project-meta">Hyperlocal Job Platform</div>
             <h3 class="project-title">ShiftIn</h3>
             <p class="project-desc">
@@ -1633,7 +1619,7 @@
           </article>
 
           <article class="project-card reveal reveal-d1">
-            <div class="cover health" aria-hidden="true"><b><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M1 24h10l7-18 10 36 7-18h12"/></svg>HealthTrack</b></div>
+            <div class="cover"><img src="art/healthtrack.svg?v=print2" alt="" width="705" height="300" loading="lazy"></div>
             <div class="project-meta">Health &amp; Wellness Monitoring</div>
             <h3 class="project-title">HealthTrack</h3>
             <p class="project-desc">
@@ -1661,23 +1647,24 @@
         <!-- 4-Column Grid for other projects -->
         <div class="project-grid">
           <article class="project-card reveal">
-            <div class="project-meta">AI Document Search</div>
+            <div class="cover"><img src="art/findly.svg?v=print2" alt="" width="705" height="300" loading="lazy"></div>
+            <div class="project-meta">PDF library · In progress</div>
             <h3 class="project-title">Findly</h3>
             <p class="project-desc">
-              Built at HACK-AI-THON VVCE in 36 hours. A streamlined 3-step upload, tag, and semantic retrieval workflow for institutional documents.
+              I’m building a PDF library for students to search their books, star favorites and organize study collections.
             </p>
             <div class="tags">
               <span class="tag">JavaScript</span>
               <span class="tag">CSS3</span>
-              <span class="tag">Hackathon</span>
+              <span class="tag">Study tools</span>
             </div>
             <div class="card-actions">
-              <a class="btn secondary" href="https://bharath1461.github.io/Findly/" target="_blank" rel="noreferrer">Live</a>
               <a class="btn secondary" href="https://github.com/bharath1461/Findly" target="_blank" rel="noreferrer">Code</a>
             </div>
           </article>
 
           <article class="project-card reveal reveal-d1">
+            <div class="cover"><img src="art/mysuru.svg?v=print2" alt="" width="705" height="300" loading="lazy"></div>
             <div class="project-meta">Travel Discovery</div>
             <h3 class="project-title">Mysuru Unexplored</h3>
             <p class="project-desc">
@@ -1907,7 +1894,7 @@
           <div class="ach-card reveal reveal-d3">
             <span class="ach-tag blue">Hackathon MVP</span>
             <h4>HACK-AI-THON VVCE</h4>
-            <p>Designed, built &amp; deployed Findly in a intense 36-hour sprint</p>
+            <p>Built the first Findly prototype in 36 hours</p>
           </div>
         </div>
       </div>
