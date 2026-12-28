@@ -44,7 +44,7 @@ document.querySelectorAll('.contact-line button').forEach(button => {
     const link = button.previousElementSibling;
     try {
       await navigator.clipboard.writeText(link.textContent);
-      feedback.textContent = link.protocol === 'mailto:' ? 'Email copied' : 'Phone number copied';
+      feedback.textContent = 'Email copied';
     } catch {
       const selection = window.getSelection();
       selection.selectAllChildren(link);

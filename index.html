@@ -336,168 +336,6 @@
       transform: translate(2px, -2px);
     }
 
-    /* ── CODE CONSOLE (NO PHOTO REPLACEMENT) ── */
-    .code-console-wrapper {
-      position: relative;
-    }
-
-    .console-aura {
-      position: absolute;
-      inset: -16px;
-      border-radius: 28px;
-      background: radial-gradient(circle at 50% 50%, rgba(220, 57, 12, 0.15), rgba(37, 99, 235, 0.08), transparent 70%);
-      filter: blur(20px);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .code-console {
-      position: relative;
-      z-index: 1;
-      background: #0f172a;
-      border: 1px solid #1e293b;
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-      font-family: "Fira Code", monospace;
-    }
-
-    .console-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: #090e1a;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .window-controls {
-      display: flex;
-      gap: 7px;
-    }
-
-    .win-btn {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .win-close { background: #ef4444; }
-    .win-min { background: #f59e0b; }
-    .win-max { background: #10b981; }
-
-    .console-tabs {
-      display: flex;
-      gap: 4px;
-    }
-
-    .console-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: #94a3b8;
-      cursor: pointer;
-      transition: background 160ms ease, color 160ms ease;
-    }
-
-    .console-tab.active {
-      background: #1e293b;
-      color: #f8fafc;
-      font-weight: 600;
-    }
-
-    .console-tab:hover:not(.active) {
-      color: #cbd5e1;
-      background: rgba(30, 41, 59, 0.5);
-    }
-
-    .copy-code-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #94a3b8;
-      font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 4px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      cursor: pointer;
-      transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
-    }
-
-    .copy-code-btn:hover {
-      color: #f8fafc;
-      border-color: #64748b;
-      background: #1e293b;
-    }
-
-    .console-body {
-      padding: 20px;
-      font-size: 0.84rem;
-      line-height: 1.7;
-      color: #cbd5e1;
-      overflow-x: auto;
-      max-height: 400px;
-    }
-
-    .console-panel {
-      display: none;
-    }
-
-    .console-panel.active {
-      display: block;
-      animation: fadeIn 200ms ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .console-code {
-      margin: 0;
-      font-family: inherit;
-    }
-
-    /* Syntax highlighting */
-    .syn-keyword { color: #f472b6; font-weight: 600; }
-    .syn-var { color: #60a5fa; }
-    .syn-prop { color: #93c5fd; }
-    .syn-string { color: #34d399; }
-    .syn-comment { color: #64748b; font-style: italic; }
-    .syn-num { color: #fbbf24; }
-    .syn-punct { color: #94a3b8; }
-
-    .console-status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 16px;
-      background: #090e1a;
-      border-top: 1px solid #1e293b;
-      font-size: 0.72rem;
-      color: #64748b;
-    }
-
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ready-indicator {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-    }
-
     /* ── SECTIONS ── */
     .section {
       padding: 100px 0;
@@ -555,31 +393,6 @@
     }
 
     /* ── ABOUT SECTION ── */
-    .about-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      margin-bottom: 40px;
-    }
-
-    .about-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      font-size: 1.02rem;
-      line-height: 1.75;
-      color: var(--muted);
-    }
-
-    .about-card strong {
-      color: var(--ink);
-    }
-
     /* Education & Certifications */
     .edu-cert-grid {
       display: grid;
@@ -1206,20 +1019,12 @@
 
     /* ── RESPONSIVE STYLES ── */
     @media (max-width: 1024px) {
-      .code-console-wrapper {
-        max-width: 600px;
-        margin: 0 auto;
-        width: 100%;
-      }
       .section-head {
         grid-template-columns: 1fr;
         gap: 16px;
       }
       .section-desc {
         justify-self: start;
-      }
-      .about-layout {
-        grid-template-columns: 1fr;
       }
       .edu-cert-grid {
         grid-template-columns: 1fr;
@@ -1336,27 +1141,6 @@
         padding: 0 16px;
       }
 
-      .console-header {
-        padding: 10px 12px;
-      }
-
-      .window-controls {
-        display: none;
-      }
-
-      .copy-code-btn span {
-        display: none;
-      }
-
-      .copy-code-btn {
-        padding: 6px;
-      }
-
-      .console-body {
-        font-size: 0.76rem;
-        padding: 16px 12px;
-      }
-
       .contact-banner {
         padding: 32px 20px;
       }
@@ -1456,7 +1240,7 @@
       border-bottom: 1px solid var(--line);
     }
     .cover img { display: block; width: 100%; height: auto; aspect-ratio: 2.35; object-fit: cover; }
-    .code-console-wrapper, .about-layout > *, .contact-banner > *, .contact-row-main { min-width: 0; }
+    .contact-banner > *, .contact-row-main { min-width: 0; }
     .contact-row-main { overflow-wrap: anywhere; }
     .nav-links { max-height: calc(100dvh - 72px); overflow-y: auto; }
     @media (min-width:769px) {
@@ -1479,7 +1263,6 @@
     @media (max-width:380px) {
       .hero-social { width: 100%; }
       .index { display:none; }
-      .console-header { flex-wrap:wrap; }
       .contact-banner { padding-inline: 12px; }
     }
   </style>
@@ -1525,8 +1308,8 @@
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
         <li>
-          <a href="Bharath_Resume.pdf" class="nav-resume-btn" target="_blank" rel="noopener noreferrer">
-            <span>Resume</span>
+          <a href="mailto:bharath00127@gmail.com?subject=Resume%20request" class="nav-resume-btn">
+            <span>Request résumé</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M7 17L17 7M17 7H7M17 7V17"/>
             </svg>
@@ -1721,100 +1504,11 @@
     <section class="section alt" id="about">
       <div class="container">
         <div class="section-head">
+          <h2 class="section-title">About me</h2>
           <div>
-            <span class="eyebrow">About Me</span>
-            <h2 class="section-title">About me</h2>
+            <p>I’m Bharath, a frontend developer and UI/UX designer in Mysuru. My <strong>6+ deployed projects</strong> range from a local travel guide to an app that helps students find nearby jobs.</p>
+            <p>I study computer science at Vidyavardhaka College of Engineering and speak English, Tamil, Kannada and Hindi.</p>
           </div>
-          <p class="section-desc">
-            Frontend developer and product engineer passionate about turning conceptual wireframes into accessible, high-performance web applications.
-          </p>
-        </div>
-
-        <div class="about-layout">
-          <div class="about-card reveal">
-            <p>
-              I'm <strong>Bharath A</strong>, a frontend developer and UI/UX designer based in <strong>Mysuru, India</strong>. I have built and deployed <strong>6+ production web applications</strong> spanning responsive consumer tools, full-stack React products, and rapid hackathon MVPs.
-            </p>
-            <p>
-              I actively integrate modern AI-assisted engineering workflows — Claude Code, Cursor, Copilot, Windsurf, and v0 — allowing me to ship features at high velocity while maintaining full control over architecture, maintainability, and accessibility.
-            </p>
-            <p>
-              Currently pursuing my <strong>B.Tech in Computer Science</strong> at Vidyavardhaka College of Engineering (GPA 8.25). Certified in <strong>Google UX Design</strong>. Fluent in English, Tamil, Kannada, and Hindi.
-            </p>
-          </div>
-
-        <div class="code-console-wrapper">
-          <div class="console-aura"></div>
-          <div class="code-console">
-            <div class="console-header">
-              <div class="window-controls">
-                <span class="win-btn win-close"></span>
-                <span class="win-btn win-min"></span>
-                <span class="win-btn win-max"></span>
-              </div>
-              <div class="console-tabs">
-                <button class="console-tab active" data-panel="panel-ts" type="button">bharath.ts</button>
-                <button class="console-tab" data-panel="panel-json" type="button">stack.json</button>
-              </div>
-              <button class="copy-code-btn" id="copyCodeBtn" type="button" aria-label="Copy code snippet">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                </svg>
-                <span>Copy</span>
-              </button>
-            </div>
-
-            <div class="console-body">
-              <!-- Tab 1: bharath.ts -->
-              <div class="console-panel active" id="panel-ts">
-                <pre class="console-code"><code><span class="syn-comment">// Personal Profile &amp; Core Strengths</span>
-<span class="syn-keyword">interface</span> <span class="syn-var">Developer</span> {
-  <span class="syn-prop">name</span>: <span class="syn-var">string</span>;
-  <span class="syn-prop">role</span>: <span class="syn-var">string</span>;
-  <span class="syn-prop">location</span>: <span class="syn-var">string</span>;
-  <span class="syn-prop">status</span>: <span class="syn-var">string</span>;
-  <span class="syn-prop">stack</span>: <span class="syn-var">string</span>[];
-  <span class="syn-prop">passionateAbout</span>: <span class="syn-var">string</span>;
-}
-
-<span class="syn-keyword">export const</span> <span class="syn-var">bharath</span>: <span class="syn-var">Developer</span> = {
-  <span class="syn-prop">name</span>: <span class="syn-string">"Bharath A"</span>,
-  <span class="syn-prop">role</span>: <span class="syn-string">"Frontend Developer &amp; UI/UX"</span>,
-  <span class="syn-prop">location</span>: <span class="syn-string">"Mysuru, Karnataka, India"</span>,
-  <span class="syn-prop">status</span>: <span class="syn-string">"Ready for Internships"</span>,
-  <span class="syn-prop">stack</span>: [
-    <span class="syn-string">"React"</span>, <span class="syn-string">"TypeScript"</span>, <span class="syn-string">"Vite"</span>,
-    <span class="syn-string">"Supabase"</span>, <span class="syn-string">"Tailwind/CSS"</span>
-  ],
-  <span class="syn-prop">passionateAbout</span>: <span class="syn-string">"Pixel-perfect UI to production"</span>
-};</code></pre>
-              </div>
-
-              <!-- Tab 2: stack.json -->
-              <div class="console-panel" id="panel-json">
-                <pre class="console-code"><code>{
-  <span class="syn-prop">"frontend"</span>: [<span class="syn-string">"React"</span>, <span class="syn-string">"TypeScript"</span>, <span class="syn-string">"HTML5"</span>, <span class="syn-string">"CSS3"</span>],
-  <span class="syn-prop">"stateAndDb"</span>: [<span class="syn-string">"Supabase"</span>, <span class="syn-string">"Firebase"</span>],
-  <span class="syn-prop">"design"</span>: [<span class="syn-string">"Figma"</span>, <span class="syn-string">"FigJam"</span>, <span class="syn-string">"Design Systems"</span>],
-  <span class="syn-prop">"aiTools"</span>: [<span class="syn-string">"Claude Code"</span>, <span class="syn-string">"Cursor"</span>, <span class="syn-string">"v0"</span>],
-  <span class="syn-prop">"deployedApps"</span>: <span class="syn-num">6</span>,
-  <span class="syn-prop">"hackathonWins"</span>: <span class="syn-num">2</span>
-}</code></pre>
-              </div>
-            </div>
-
-            <div class="console-status-bar">
-              <div class="status-left">
-                <span class="ready-indicator"></span>
-                <span>TypeScript 5.4 · Ready to deploy</span>
-              </div>
-              <div class="status-right">
-                <span>UTF-8</span>
-              </div>
-            </div>
-          </div>
-        </div>
         </div>
 
         <!-- Education & Certifications -->
@@ -1838,7 +1532,6 @@
               <div class="edu-card">
                 <h4>Secondary School — CBSE (Grade 10)</h4>
                 <div class="edu-sub">Indian Public School, Bangalore · 2022–2023</div>
-                <span class="edu-badge">Score: 77%</span>
               </div>
             </div>
           </div>
@@ -1887,12 +1580,12 @@
             <p>Magnovite Fest 2025, Christ University Bangalore · ₹5,000 award</p>
           </div>
           <div class="ach-card reveal reveal-d2">
-            <span class="ach-tag blue">Hackathon MVP</span>
+            <span class="ach-tag blue">Hackathon project</span>
             <h4>Vibeathon 2026</h4>
             <p>Built JeevanAid — offline-first PWA for rural Indian emergency first-aid</p>
           </div>
           <div class="ach-card reveal reveal-d3">
-            <span class="ach-tag blue">Hackathon MVP</span>
+            <span class="ach-tag blue">Hackathon project</span>
             <h4>HACK-AI-THON VVCE</h4>
             <p>Built the first Findly prototype in 36 hours</p>
           </div>
@@ -1905,12 +1598,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Technical Arsenal</span>
             <h2 class="section-title">My toolkit</h2>
           </div>
-          <p class="section-desc">
-            A battle-tested stack combining modern web frameworks, UI/UX systems, database backends, and AI-accelerated dev tools.
-          </p>
         </div>
 
         <div class="skills-grid">
@@ -1960,7 +1649,7 @@
           <div class="skill-card reveal">
             <div class="skill-card-head">
               <div class="skill-card-icon">🤖</div>
-              <h3>AI Dev Workflows</h3>
+              <h3>AI tools</h3>
             </div>
             <div class="skill-tag-group">
               <span class="skill-pill">Claude Code</span>
@@ -2018,8 +1707,8 @@
                 <span>Send Email</span>
                 <svg class="arrow-out" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
               </a>
-              <a class="btn secondary" href="Bharath_Resume.pdf" target="_blank" rel="noopener noreferrer">
-                <span>View Resume</span>
+              <a class="btn secondary" href="mailto:bharath00127@gmail.com?subject=Resume%20request">
+                <span>Request résumé</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               </a>
             </div>
@@ -2038,19 +1727,6 @@
                 </div>
               </div>
               <button class="copy-inline-btn" data-copy="bharath00127@gmail.com" type="button" aria-label="Copy email">Copy</button>
-            </div>
-
-            <div class="contact-row">
-              <div class="contact-row-main">
-                <div class="contact-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </div>
-                <div class="contact-meta">
-                  <span>Phone</span>
-                  <a href="tel:+919805550600">+91 98055 50600</a>
-                </div>
-              </div>
-              <button class="copy-inline-btn" data-copy="+919805550600" type="button" aria-label="Copy phone number">Copy</button>
             </div>
 
             <div class="contact-row">
@@ -2217,25 +1893,6 @@
       window.scrollTo({ top: 0, behavior: "auto" });
     });
 
-    // ── DEVELOPER CONSOLE TABS ──
-    const consoleTabs = document.querySelectorAll(".console-tab");
-    const consolePanels = document.querySelectorAll(".console-panel");
-
-    consoleTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const targetPanelId = tab.getAttribute("data-panel");
-
-        consoleTabs.forEach((t) => t.classList.remove("active"));
-        consolePanels.forEach((p) => p.classList.remove("active"));
-
-        tab.classList.add("active");
-        const activePanel = document.getElementById(targetPanelId);
-        if (activePanel) {
-          activePanel.classList.add("active");
-        }
-      });
-    });
-
     // ── TOAST NOTIFICATION UTILITY ──
     const toastNotification = document.getElementById("toastNotification");
     const toastMessage = document.getElementById("toastMessage");
@@ -2249,19 +1906,6 @@
         toastNotification.classList.remove("show");
       }, 2600);
     }
-
-    // ── COPY CODE SNIPPET ──
-    const copyCodeBtn = document.getElementById("copyCodeBtn");
-    copyCodeBtn.addEventListener("click", () => {
-      const activePanel = document.querySelector(".console-panel.active code");
-      if (activePanel) {
-        navigator.clipboard.writeText(activePanel.innerText).then(() => {
-          showToast("Code snippet copied to clipboard!");
-        }).catch(() => {
-          showToast("Failed to copy code.");
-        });
-      }
-    });
 
     // ── CLICK TO COPY CONTACT INFO ──
     document.querySelectorAll("[data-copy]").forEach((btn) => {

@@ -8,11 +8,11 @@ Personal developer portfolio website showcasing deployed web applications, desig
 
 ## Key Highlights
 
-- The main portfolio features a rotatable trefoil sculpture and interactive developer console.
+- The main portfolio features a rotatable trefoil sculpture.
 - The alternate pixel edition features a tappable pixel egg and day and night modes in `bonus.js`.
 - Six original SVG project covers with a compact list option, live demos and source links.
 - Keyboard-friendly navigation and expandable education, certification and award details.
-- One-click copying for email and phone, with a manual fallback.
+- One-click copying for email.
 - Both editions run without a build step or JavaScript dependencies.
 
 ## Featured Projects
@@ -44,4 +44,3 @@ npx serve .
 - **GitHub**: [bharath1461](https://github.com/bharath1461)
 - **LinkedIn**: [bharath00146](https://linkedin.com/in/bharath00146)
 - **Email**: bharath00127@gmail.com
-- **Phone**: +91 98055 50600
